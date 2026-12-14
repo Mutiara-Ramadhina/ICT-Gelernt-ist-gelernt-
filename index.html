@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<!--
+  ===== CARA PAKAI (singkat) =====
+  Semua sudah menyatu dalam SATU file ini (HTML + CSS + JavaScript). Tinggal buka index.html.
+  Foto & gambar reaksi: lihat bagian "PENGATURAN GAMBAR" di awal <script> dan file CARA-PAKAI.txt.
+-->
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#15120e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <title>Akte Geheimnis: Gelernt ist gelernt!</title>
+  <style>
+:root {
+  --bg-dark: #111318;
+  --bg-panel: #1a1e26;
+  --bg-card: #222733;
+  --manila: #f3ead8;
+  --manila-dark: #e4d5b7;
+  --ink: #1f242d;
+  --text-light: #f4f1ea;
+  --text-muted: #a7b0c0;
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.16);
+  --crimson: #dc2626;
+  --emerald: #10b981;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at top, #1f2533 0%, var(--bg-dark) 75%);
+  color: var(--text-light);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+.desk-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.top-bar,
+.workspace {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.badge-seal {
+  background: var(--crimson);
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px dashed rgba(255, 255, 255, 0.6);
+  transform: rotate(-3deg);
+}
+
+.brand h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.brand h1 span {
+  color: var(--amber);
+}
+
+.subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hud-box {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+}
+
+.hud-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.hud-box strong {
+  font-size: 1rem;
+  color: var(--amber);
+}
+
+.progress-wrap {
+  width: 190px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  padding: 8px 12px;
+  border-radius: 10px;
+}
+
+.progress-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 5px;
+}
+
+.progress-track {
+  height: 8px;
+  background: #0d0f14;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--amber), var(--emerald));
+  transition: width 0.4s ease;
+}
+
+.case-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.case-tab {
+  background: var(--bg-panel);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.case-tab:hover {
+  border-color: var(--amber);
+}
+
+.case-tab.active {
+  background: var(--manila);
+  color: var(--ink);
+  border-color: var(--amber);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.case-tab.solved .tab-status {
+  color: var(--emerald);
+}
+
+.dossier-board {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .dossier-board {
+    grid-template-columns: 1fr;
+  }
+}
+
+.evidence-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.polaroid-card {
+  position: relative;
+  background: #faf6ee;
+  color: var(--ink);
+  padding: 14px 14px 18px;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  transform: rotate(-1deg);
+}
+
+.paperclip {
+  position: absolute;
+  top: -10px;
+  right: 24px;
+  width: 18px;
+  height: 36px;
+  border: 3px solid #8a94a6;
+  border-radius: 10px;
+}
+
+.photo-frame {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #232936;
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-visual {
+  width: 100%;
+  height: 100%;
+  transition: filter 0.5s ease, transform 0.5s ease;
+}
+
+.photo-visual svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.blur-stage-0 { filter: blur(18px) brightness(0.65); transform: scale(1.08); }
+.blur-stage-1 { filter: blur(13px) brightness(0.75); transform: scale(1.05); }
+.blur-stage-2 { filter: blur(9px) brightness(0.85); transform: scale(1.03); }
+.blur-stage-3 { filter: blur(5px) brightness(0.92); transform: scale(1.01); }
+.blur-stage-4 { filter: blur(2px) brightness(0.97); }
+.blur-stage-5 { filter: blur(0px) brightness(1); transform: scale(1); }
+
+.secret-stamp,
+.unlocked-stamp {
+  position: absolute;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  padding: 6px 12px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.secret-stamp {
+  color: #fff;
+  background: rgba(220, 38, 38, 0.88);
+  border: 2px solid #fff;
+  font-size: 0.9rem;
+  transform: rotate(-12deg);
+}
+
+.unlocked-stamp {
+  bottom: 10px;
+  right: 10px;
+  color: #ecfdf5;
+  background: rgba(16, 185, 129, 0.92);
+  border: 2px solid #ecfdf5;
+  font-size: 0.72rem;
+}
+
+.polaroid-caption {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.case-code {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #7c6f5b;
+  letter-spacing: 0.08em;
+}
+
+.suspect-name {
+  font-size: 1.15rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+.notebook-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.notebook-card h3 {
+  font-size: 0.95rem;
+  color: var(--amber);
+  margin-bottom: 10px;
+}
+
+.clue-log {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.clue-log li {
+  background: rgba(255, 255, 255, 0.04);
+  padding: 8px 10px;
+  border-radius: 8px;
+  border-left: 3px solid var(--emerald);
+}
+
+.clue-log li.log-empty {
+  border-left-color: var(--text-muted);
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.interrogation-column {
+  background: var(--manila);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  border-top: 6px solid var(--amber);
+}
+
+.step-tracker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.step-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: var(--manila-dark);
+  color: #5c5346;
+}
+
+.step-pill.current {
+  background: var(--ink);
+  color: var(--amber);
+}
+
+.step-pill.done {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.question-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.step-badge {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #7c2d12;
+  background: rgba(245, 158, 11, 0.25);
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+
+.btn-hint {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #cbbba0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-hint:hover {
+  background: #fef3c7;
+}
+
+.question-text {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.hint-box {
+  background: #fef3c7;
+  border-left: 4px solid var(--amber);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  background: #fffdf9;
+  color: var(--ink);
+  border: 2px solid #d6c7ae;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.96rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--amber);
+  transform: translateX(3px);
+}
+
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  font-weight: 800;
+  background: var(--manila-dark);
+  color: var(--ink);
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.option-btn.correct {
+  background: #d1fae5;
+  border-color: var(--emerald);
+}
+
+.option-btn.correct .option-letter {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.option-btn.wrong {
+  background: #fee2e2;
+  border-color: var(--crimson);
+}
+
+.option-btn.wrong .option-letter {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.feedback-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.feedback-box.success {
+  background: #d1fae5;
+  color: #065f46;
+  border-left: 4px solid var(--emerald);
+}
+
+.feedback-box.error {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid var(--crimson);
+}
+
+.sheet-actions,
+.summary-actions {
+  margin-top: 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--amber);
+  border: none;
+  padding: 10px 18px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-ghost {
+  background: var(--bg-panel);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  padding: 9px 14px;
+  border-radius: 9px;
+  font-weight: 600;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  border-color: var(--amber);
+}
+
+.case-summary {
+  margin-top: 18px;
+  background: #fffdf9;
+  border: 2px solid var(--emerald);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.summary-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #065f46;
+  background: #d1fae5;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+}
+
+.summary-title {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+}
+
+.summary-story {
+  font-size: 0.93rem;
+  color: #374151;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  z-index: 50;
+}
+
+.modal-card {
+  background: var(--bg-panel);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  max-width: 680px;
+  width: 100%;
+  padding: 22px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.btn-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-intro {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.report-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.report-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.report-item h4 {
+  color: var(--amber);
+  margin-bottom: 4px;
+}
+
+.modal-foot {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+/* ===== PERBAIKAN & TAMBAHAN ===== */
+html { -webkit-text-size-adjust: 100%; }
+button { font-family: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.option-btn { width: 100%; min-height: 48px; }
+.photo-frame { height: auto; aspect-ratio: 4 / 3; }
+.photo-visual img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; user-select: none; }
+.lock-badge { position: absolute; top: 8px; left: 8px; background: rgba(0,0,0,.65); color: #fff; font-size: .72rem; font-weight: 800; padding: 4px 9px; border-radius: 99px; pointer-events: none; }
+#summary-title { font-size: 1.15rem; margin-bottom: 6px; }
+.workspace { padding-bottom: 40px; }
+
+/* Popup reaksi benar / salah */
+.reaction-card { background: var(--manila); color: var(--ink); width: 100%; max-width: 400px; max-height: 92vh; overflow-y: auto; border-radius: 16px; padding: 20px; text-align: center; border-top: 8px solid var(--amber); box-shadow: 0 18px 40px rgba(0,0,0,.55); animation: pop .22s ease-out; }
+.reaction-card.correct { border-top-color: var(--emerald); }
+.reaction-card.wrong { border-top-color: var(--crimson); }
+.reaction-media { min-height: 90px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+.reaction-media img { max-width: 100%; max-height: 38vh; object-fit: contain; border-radius: 10px; }
+.reaction-emoji { font-size: 4.5rem; line-height: 1; }
+.reaction-card h3 { font-size: 1.3rem; margin-bottom: 6px; }
+.reaction-card p { font-size: .95rem; color: #374151; margin-bottom: 16px; }
+.reaction-card .btn-primary { width: 100%; padding: 13px 18px; font-size: 1rem; }
+@keyframes pop { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ===== Tablet & HP ===== */
+@media (max-width: 860px) {
+  .dossier-board { gap: 14px; }
+  .evidence-column { display: contents; }
+  .polaroid-card { order: 1; width: min(100%, 420px); justify-self: center; }
+  .interrogation-column { order: 2; }
+  .notebook-card { order: 3; }
+  .top-bar { flex-direction: column; align-items: stretch; gap: 12px; }
+  .hud { display: grid; grid-template-columns: 1fr 1fr auto; }
+  .progress-wrap { width: auto; grid-column: 1 / -1; order: 3; }
+  .case-tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 6px; }
+  .case-tab { white-space: nowrap; flex-shrink: 0; }
+}
+@media (max-width: 520px) {
+  .top-bar, .workspace { padding: 12px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .brand h1 { font-size: 1.15rem; }
+  .subtitle { font-size: .8rem; }
+  .interrogation-column { padding: 16px; }
+  .question-text { font-size: 1rem; }
+  .btn-primary { width: 100%; }
+  .photo-frame { aspect-ratio: 16 / 10; }
+}
+
+/* ===== TEMA DETEKTIF, HEADER & MENU ===== */
+:root { --bg-dark:#15120e; --bg-panel:#1d1a15; --bg-card:#26221b; --amber:#fbbf24;
+  --font-type:"Special Elite","Courier Prime","Courier New",monospace;
+  --font-body:"Courier Prime","Courier New",Courier,monospace; }
+body { font-family: var(--font-body); background: radial-gradient(circle at top,#2a2118 0%,var(--bg-dark) 75%); }
+button { font-family: var(--font-body); }
+h1,h2,h3,h4,.badge-seal,.case-code,.suspect-name,.hud-label,.step-badge,.step-pill,.btn-primary,.btn-ghost,.btn-hint,
+.summary-tag,.progress-head,.option-letter,.kapitel-badge,.secret-stamp,.unlocked-stamp,.lock-badge,.akte-code,.btn-back,.btn-start,.akte-title,.akte-count {
+  font-family: var(--font-type); font-weight: 400; letter-spacing: .04em; }
+.question-text, .option-btn { font-family: var(--font-body); font-weight: 700; }
+.top-bar { flex-direction: column; align-items: stretch; gap: 16px; border-bottom: 0; }
+.brand { align-items: center; }
+.app-icon { width:64px; height:64px; flex-shrink:0; border-radius:18px; background:linear-gradient(135deg,#f59e0b,#b45309); display:flex; align-items:center; justify-content:center; font-size:1.9rem; box-shadow:0 8px 22px rgba(245,158,11,.35); }
+.kapitel-badge { display:inline-block; font-size:.72rem; color:#fbbf24; background:#3a2a10; border:1px solid #7a5a1c; border-radius:8px; padding:6px 10px; margin-bottom:8px; }
+.brand h1 { font-size:1.8rem; line-height:1.15; color:#fffbeb; }
+.hud-panel { display:grid; grid-template-columns:auto auto 1fr auto; gap:14px 24px; align-items:center; background:#1a1712; border:1px solid var(--border); border-radius:18px; padding:12px 18px; }
+.hud-item { display:flex; align-items:center; gap:12px; }
+.hud-ico { width:46px; height:46px; flex-shrink:0; border-radius:12px; background:#3a2a10; border:1px solid #7a5a1c; display:flex; align-items:center; justify-content:center; font-size:1.3rem; }
+.hud-ico.green { background:#12332a; border-color:#1f6b55; }
+.hud-item .hud-label { display:block; }
+.hud-item strong { display:block; font-size:1.05rem; color:#fffbeb; }
+.hud-item .acc { color:#34d399; }
+.hud-panel .progress-wrap { width:100%; min-width:140px; background:transparent; border:0; padding:0; order:0; grid-column:auto; }
+.hud-actions { display:flex; gap:8px; }
+.icon-btn { width:44px; height:44px; border-radius:12px; background:#3a2a10; border:1px solid #7a5a1c; color:#fbbf24; font-size:1.15rem; cursor:pointer; }
+.icon-btn:last-child { background:#26221b; border-color:var(--border); color:var(--text-light); }
+
+.menu-head { display:flex; align-items:center; gap:10px; margin-bottom:8px; }
+.menu-head .dot { width:14px; height:20px; border-radius:8px; background:#b8891c; flex-shrink:0; }
+.menu-head h2 { font-size:1.05rem; color:#fbbf24; letter-spacing:.1em; text-transform:uppercase; line-height:1.35; }
+.menu-intro { color:var(--text-muted); margin-bottom:16px; }
+.menu-intro em { color:#c9c2b3; }
+.btn-start { background:linear-gradient(135deg,#fbbf24,#d97706); color:#1a1205; border:0; border-radius:12px; padding:14px 26px; font-size:1.05rem; cursor:pointer; margin-bottom:20px; box-shadow:0 8px 22px rgba(245,158,11,.3); }
+.btn-start:hover { filter:brightness(1.08); }
+.menu-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:16px; }
+.akte-card { text-align:left; color:var(--text-light); background:#26221b; border:2px solid #3b362c; border-radius:20px; padding:16px; cursor:pointer; display:flex; flex-direction:column; gap:12px; transition:transform .15s,border-color .15s; }
+.akte-card:hover { transform:translateY(-3px); border-color:var(--amber); }
+.akte-card.solved { border-color:var(--emerald); background:#1b2a24; }
+.akte-card.current { border-color:#fbbf24; background:#4a3511; box-shadow:0 0 22px rgba(251,191,36,.25); }
+.akte-top { display:flex; justify-content:space-between; align-items:center; font-size:.85rem; color:#fbbf24; }
+.akte-thumb { aspect-ratio:16/9; border-radius:12px; overflow:hidden; border:1px solid var(--border); background:#232936; }
+.akte-title { font-size:1.1rem; color:#fff; }
+.akte-sub { color:var(--text-muted); font-size:.85rem; margin-top:-6px; }
+.akte-foot { display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); padding-top:10px; margin-top:auto; }
+.dots { display:flex; gap:6px; }
+.dots i { width:12px; height:12px; border-radius:50%; background:#555; }
+.dots i.on { background:var(--emerald); }
+.akte-count { color:#a7b0c0; }
+.btn-back { background:transparent; color:#fbbf24; border:1px solid #7a5a1c; border-radius:10px; padding:9px 14px; cursor:pointer; margin-bottom:14px; }
+.btn-back:hover { background:#3a2a10; }
+
+@media (max-width: 860px) {
+  .hud-panel { grid-template-columns:1fr 1fr; }
+  .hud-panel .progress-wrap, .hud-actions { grid-column:1 / -1; }
+}
+@media (max-width: 520px) {
+  .brand h1 { font-size:1.3rem; }
+  .app-icon { width:48px; height:48px; font-size:1.4rem; border-radius:14px; }
+  .hud-panel { padding:12px; gap:12px; }
+  .hud-ico { width:38px; height:38px; }
+  .menu-grid { grid-template-columns:1fr 1fr; gap:12px; }
+  .akte-card { padding:12px; border-radius:16px; }
+  .btn-start { width:100%; }
+}
+
+/* ===== NAMA DETEKTIF & PENGECOH ===== */
+#name-input { width:100%; padding:12px; font:700 16px var(--font-body); border:2px solid #cbbba0; border-radius:10px; margin-bottom:12px; text-align:center; background:#fffdf9; color:var(--ink); }
+.detective-chip { background:#3a2a10; color:#fbbf24; border:1px solid #7a5a1c; border-radius:99px; padding:8px 14px; margin-bottom:12px; cursor:pointer; }
+.photo-frame.reveal .photo-visual { animation: reveal 1.4s ease-out; }
+@keyframes reveal { 0%,35% { filter:brightness(0) sepia(1) hue-rotate(-50deg) saturate(8); } 55% { filter:brightness(3); } 100% { filter:none; } }
+@media (prefers-reduced-motion: reduce) { .photo-frame.reveal .photo-visual { animation:none; } }
+</style>
+</head>
+<body>
+  <div class="desk-overlay"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <div class="app-icon">🔍</div>
+      <div>
+        <div class="kapitel-badge">KAPITEL 8 · DEUTSCH A2 · GEHEIMAKTE</div>
+        <h1>Akte Geheimnis: <span>Gelernt ist gelernt!</span></h1>
+      </div>
+    </div>
+    <div class="hud-panel">
+      <div class="hud-item"><div class="hud-ico">📁</div><div><span class="hud-label">Gelöste Akten</span><strong id="solved-count">0 / 5 Akten</strong></div></div>
+      <div class="hud-item"><div class="hud-ico green">🕵️</div><div><span class="hud-label">Hinweise / Genauigkeit</span><strong id="accuracy-rate">0/25 · 100%</strong></div></div>
+      <div class="progress-wrap">
+        <div class="progress-head"><span>FORTSCHRITT</span><span id="progress-percent">0%</span></div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-report" class="icon-btn" type="button" title="Abschlussbericht">📄</button>
+        <button id="btn-sound" class="icon-btn" type="button" title="Ton an/aus">🔊</button>
+        <button id="btn-reset-top" class="icon-btn" type="button" title="Zurücksetzen (2x tippen)">↻</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Daftar 5 Berkas Kasus -->
+    <section id="menu-view" class="menu-view">
+      <div class="menu-head"><span class="dot"></span><h2>Ermittlungstisch · Wähle eine Geheimakte (5 Fälle)</h2></div>
+      <button id="detective-chip" class="detective-chip" type="button" title="Detektiv wechseln"></button>
+      <p class="menu-intro">Löse alle 5 Schritte (<em>Was? → Wie? → Warum? → Einfach/Schwierig? → Wer?</em>), um das Foto zu entschlüsseln.</p>
+      <button id="btn-start" class="btn-start" type="button">▶ Ermittlung starten</button>
+      <div id="menu-grid" class="menu-grid"></div>
+    </section>
+
+    <div id="case-view" class="hidden">
+    <button id="btn-back" class="btn-back" type="button">← Zurück zum Ermittlungstisch</button>
+
+    <!-- Area Meja Detektif -->
+    <section class="dossier-board">
+      <!-- Kolom Kiri: Foto Barang Bukti & Catatan Petunjuk -->
+      <aside class="evidence-column">
+        <div class="polaroid-card">
+          <div class="paperclip"></div>
+          <div class="photo-frame" id="photo-frame">
+            <div id="photo-visual" class="photo-visual blur-stage-0"></div>
+            <div class="lock-badge">🔒 GESPERRT</div>
+            <div id="secret-stamp" class="secret-stamp">STRENG GEHEIM</div>
+            <div id="unlocked-stamp" class="unlocked-stamp hidden">GELÖST · UNLOCKED</div>
+          </div>
+          <div class="polaroid-caption">
+            <span id="case-code" class="case-code">AKTE #01</span>
+            <h2 id="suspect-name" class="suspect-name">Unbekannte Person ???</h2>
+          </div>
+        </div>
+
+        <div class="notebook-card">
+          <h3>🔎 Beweismittel-Notizen</h3>
+          <ul id="clue-log" class="clue-log">
+            <li class="log-empty">Noch keine Hinweise entschlüsselt...</li>
+          </ul>
+        </div>
+      </aside>
+
+      <!-- Kolom Kanan: Pertanyaan Bertahap (Was? Wie? Warum? Einfach/Schwierig? Wer?) -->
+      <section class="interrogation-column">
+        <div class="step-tracker" id="step-tracker"></div>
+
+        <div class="question-sheet" id="question-sheet">
+          <div class="question-meta">
+            <span id="step-badge" class="step-badge">Hinweis 1 von 5 · Was?</span>
+            <button id="btn-hint" class="btn-hint" type="button">💡 Detektiv-Lupe / Tipp</button>
+          </div>
+
+          <p id="question-text" class="question-text"></p>
+
+          <div id="hint-box" class="hint-box hidden"></div>
+
+          <div id="options-container" class="options-container"></div>
+
+          <div id="feedback-box" class="feedback-box hidden"></div>
+
+          <div class="sheet-actions">
+            <button id="btn-next" class="btn-primary hidden" type="button">Nächster Hinweis ➔</button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Setelah Kasus Terpecahkan -->
+        <div id="case-summary" class="case-summary hidden">
+          <div class="summary-header">
+            <span class="summary-tag">✔ IDENTITÄT BESTÄTIGT</span>
+            <h3 id="summary-title"></h3>
+          </div>
+          <p id="summary-story" class="summary-story"></p>
+          <div class="summary-actions">
+            <button id="btn-next-case" class="btn-primary" type="button">Nächste Akte öffnen ➔</button>
+          </div>
+        </div>
+      </section>
+    </section>
+    </div>
+  </main>
+
+  <!-- Modal Laporan Akhir -->
+  <div id="report-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🗂️ Abschlussbericht der Ermittlung</h2>
+        <button id="btn-close-modal" class="btn-close" type="button">✕</button>
+      </div>
+      <p class="modal-intro">Übersicht aller entschlüsselten Personen und ihrer Lernerfahrungen:</p>
+      <div id="report-list" class="report-list"></div>
+      <div class="modal-foot">
+        <button id="btn-reset" class="btn-ghost" type="button">🔄 Alle Akten zurücksetzen</button>
+        <button id="btn-close-modal-2" class="btn-primary" type="button">Weiter ermitteln</button>
+      </div>
+    </div>
+  </div>
+
+    <!-- Popup Reaksi Benar / Salah -->
+  <div id="reaction-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div id="reaction-card" class="reaction-card">
+      <div id="reaction-media" class="reaction-media"></div>
+      <h3 id="reaction-title"></h3>
+      <p id="reaction-text"></p>
+      <button id="reaction-btn" class="btn-primary" type="button"></button>
+    </div>
+  </div>
+
+  <div id="name-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="name-title">
+    <form id="name-form" class="reaction-card">
+      <div class="reaction-emoji">🕵️</div>
+      <h3 id="name-title">Detektivausweis</h3>
+      <p>Wie heißt du, Detektiv? Dein Fortschritt wird unter diesem Namen gespeichert.</p>
+      <input id="name-input" maxlength="20" required autocomplete="off" placeholder="Dein Name" aria-label="Dein Name" />
+      <button class="btn-primary" type="submit">Dienst antreten ➔</button>
+    </form>
+  </div>
+
+  <script>
+/* ============================================================
+   PENGATURAN GAMBAR  (edit bagian ini saja untuk memasukkan gambarmu)
+   Letakkan semua gambar di folder "images" (sejajar dengan index.html).
+   Kalau file gambar belum ada, game otomatis memakai gambar/emoji cadangan.
+   ============================================================ */
+
+// 1) Foto terkunci tiap Akte (disarankan rasio 4:3, mis. 800x600 px, JPG/PNG/WEBP)
+const PHOTOS = {
+  "akte-01": "images/akte-01.jpg",   // Moritz Ambach
+  "akte-02": "images/akte-02.jpg",   // Finn Steger
+  "akte-03": "images/akte-03.jpg",   // Miriam Polat
+  "akte-04": "images/akte-04.jpg",   // Vera (Vera0815)
+  "akte-05": "images/akte-05.jpg"    // Karl Eberl
+};
+
+// 2) Gambar reaksi. Boleh banyak: game memilih salah satu secara acak.
+//    Tambah baris baru sesuai kebutuhan (PNG/GIF/JPG/WEBP).
+const REACTION_IMAGES = {
+  correct: [
+    "images/benar-1.png",
+    "images/benar-2.png"
+  ],
+  wrong: [
+    "images/salah-1.png",
+    "images/salah-2.png"
+  ]
+};
+/* ============================================================ */
+
+const CASES = [
+  {
+    id: "akte-01",
+    code: "AKTE #01",
+    person: "Moritz Ambach",
+    activityLabel: "Chinesisch lernen",
+    summary:
+      "Moritz Ambach war vor fünf Jahren beruflich in China und lernt seitdem Chinesisch. Nach einem Computerprogramm besucht er inzwischen seinen zehnten Kurs – es macht Spaß, aber Aussprache und Schrift brauchen viel Übung.",
+    svg: `
+      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="220" fill="#1e3a2f"/>
+        <rect x="20" y="20" width="280" height="145" rx="8" fill="#14532d" stroke="#a16207" stroke-width="8"/>
+        <text x="160" y="82" text-anchor="middle" fill="#fef9c3" font-size="34" font-weight="bold">你好吗?</text>
+        <text x="160" y="118" text-anchor="middle" fill="#fde047" font-size="18" font-family="monospace">nǐ hǎo ma</text>
+        <circle cx="245" cy="155" r="24" fill="#fed7aa"/>
+        <rect x="215" y="179" width="60" height="41" rx="14" fill="#3b82f6"/>
+      </svg>
+    `,
+    steps: []
+  },
+  {
+    id: "akte-02",
+    code: "AKTE #02",
+    person: "Finn Steger",
+    activityLabel: "Schwimmen",
+    summary:
+      "Finn Steger hat zuerst mit seinem Papa geübt, aber erst mit Ulli (Claras Mama) und seiner Freundin Clara hatte er Spaß im Wasser. Jetzt findet er Schwimmen total leicht und schwimmt super schnell.",
+    svg: `
+      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="220" fill="#0284c7"/>
+        <path d="M0 135 Q40 120 80 135 T160 135 T240 135 T320 135 L320 220 L0 220 Z" fill="#0369a1"/>
+        <circle cx="155" cy="105" r="28" fill="#fed7aa"/>
+        <rect x="132" y="96" width="20" height="12" rx="4" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+        <rect x="158" y="96" width="20" height="12" rx="4" fill="#38bdf8" stroke="#1e293b" stroke-width="3"/>
+        <path d="M20 175 Q60 160 100 175 T180 175 T260 175 T320 175" fill="none" stroke="#bae6fd" stroke-width="5"/>
+      </svg>
+    `,
+    steps: []
+  },
+  {
+    id: "akte-03",
+    code: "AKTE #03",
+    person: "Miriam Polat",
+    activityLabel: "Gartenarbeit",
+    summary:
+      "Miriam Polat hat einen Teil in einem Gemeinschaftsgarten („Gartenfreunde“). Im ersten Jahr ging noch viel kaputt, aber durch Bücher und Tipps von den anderen sieht ihr Gartenteil jetzt ziemlich gut aus.",
+    svg: `
+      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="220" fill="#86efac"/>
+        <rect y="145" width="320" height="75" fill="#713f12"/>
+        <path d="M90 145 C90 105 60 95 60 125 C60 140 80 145 90 145 Z" fill="#16a34a"/>
+        <path d="M90 145 C90 105 120 95 120 125 C120 140 100 145 90 145 Z" fill="#15803d"/>
+        <polygon points="210,145 225,195 195,195" fill="#f97316"/>
+        <path d="M210 145 C200 120 185 120 195 140 Z" fill="#16a34a"/>
+        <path d="M210 145 C220 120 235 120 225 140 Z" fill="#15803d"/>
+        <circle cx="270" cy="45" r="22" fill="#facc15"/>
+      </svg>
+    `,
+    steps: []
+  },
+  {
+    id: "akte-04",
+    code: "AKTE #04",
+    person: "Vera (Vera0815)",
+    activityLabel: "Gitarre spielen",
+    summary:
+      "Vera hat sich eine gebrauchte Gitarre gekauft und mit Videos aus dem Internet angefangen. Obwohl man viel Disziplin braucht, spielt sie jetzt manchmal zusammen mit einem Freund.",
+    svg: `
+      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="220" fill="#451a03"/>
+        <circle cx="120" cy="135" r="46" fill="#d97706"/>
+        <circle cx="165" cy="110" r="34" fill="#f59e0b"/>
+        <circle cx="142" cy="122" r="14" fill="#292524"/>
+        <rect x="188" y="65" width="95" height="12" rx="4" transform="rotate(-30 188 65)" fill="#78350f"/>
+        <text x="55" y="65" fill="#fde68a" font-size="28">♪ ♫</text>
+      </svg>
+    `,
+    steps: []
+  },
+  {
+    id: "akte-05",
+    code: "AKTE #05",
+    person: "Karl Eberl",
+    activityLabel: "Fotos bearbeiten",
+    summary:
+      "Karl Eberl (65) fotografiert schon immer gern und hat als Pensionär endlich Zeit, in einem Kurs zu lernen, wie man alte Fotos am Computer bearbeitet. Dank der Kursleiterin findet er es gar nicht so schwer.",
+    svg: `
+      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="220" fill="#1e293b"/>
+        <rect x="65" y="65" width="190" height="115" rx="16" fill="#475569" stroke="#cbd5e1" stroke-width="4"/>
+        <rect x="125" y="47" width="70" height="22" rx="6" fill="#64748b"/>
+        <circle cx="160" cy="122" r="38" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+        <circle cx="160" cy="122" r="18" fill="#0284c7"/>
+        <circle cx="228" cy="84" r="7" fill="#f59e0b"/>
+      </svg>
+    `,
+    steps: []
+  }
+];
+
+/* ============================================================
+   SOAL (revisi). Format: S(kategori, pertanyaan, JAWABAN BENAR, [salah1, salah2], penjelasan, catatan, tipe-opsional)
+   Urutan A/B/C diacak otomatis oleh game.
+   ============================================================ */
+const S = (category, question, right, wrongs, explanation, note, hint) => ({
+  category, question, note, explanation, hint: hint || "",
+  options: [{ text: right, correct: true }, ...wrongs.map((t) => ({ text: t, correct: false }))]
+});
+const WER = "Wer ist diese Person?";
+
+CASES[0].steps = [
+  S("Was?", "Man sieht einen Mann an einer Tafel. Er schreibt „你好吗? / nǐ hǎo ma?“ auf die Tafel. Was übt er dort?",
+    "Er übt chinesische Schriftzeichen.", ["Er übt japanische Schriftzeichen.", "Er übt koreanische Schriftzeichen."],
+    "Richtig! Die Zeichen „你好吗? / nǐ hǎo ma“ sind chinesische Schriftzeichen.", "Was: Lernt Chinesisch und übt Schriftzeichen (你好吗?)."),
+  S("Wie?", "Zuerst hat er allein mit einem Computerprogramm gelernt. Das war nichts für ihn. Wie lernt er jetzt?",
+    "Er macht jetzt Kurse.", ["Er lernt mit Freunden.", "Er lernt allein zu Hause."],
+    "Genau! Er macht jetzt Kurse – inzwischen sogar schon den zehnten Kurs.", "Wie: Besucht Kurse (inzwischen schon den zehnten Kurs)."),
+  S("Warum?", "Er wollte unbedingt Chinesisch lernen, weil ...",
+    "... ihn das Land so fasziniert hat.", ["... das Land ihn so hat fasziniert.", "... fasziniert ihn das Land so hat."],
+    "Perfekt! Nach „weil“ steht das Verb „hat“ am Satzende: „... weil ihn das Land so fasziniert hat.“", "Warum: Weil ihn China beruflich so fasziniert hat.",
+    "Bei „weil“ steht das Verb am Ende des Nebensatzes."),
+  S("Einfach oder schwierig?", "Wie findet diese Person das Lernen von Chinesisch?",
+    "Es macht Spaß, aber es ist nicht leicht.", ["Es ist total leicht und man braucht gar keine Übung.", "Es ist nur am Anfang schwer, aber die Schrift ist ganz leicht."],
+    "Richtig! Es macht Spaß, aber besonders Aussprache und Schrift sind nicht leicht.", "Schwierigkeit: Macht Spaß, aber Aussprache und Schrift sind nicht leicht."),
+  S("Wer ist die Person?", WER, "Moritz Ambach", ["Finn Steger", "Karl Eberl"], "Fall gelöst! Das ist Moritz Ambach.", "Identität: Moritz Ambach")
+];
+
+CASES[1].steps = [
+  S("Was?", "Man sieht ein Kind im Wasser mit einer Schwimmbrille. Was macht diese Person?",
+    "Sie schwimmt und übt im Wasser.", ["Sie spielt Ball im Wasser.", "Sie springt und planscht im Wasser."],
+    "Richtig! Die Person schwimmt und übt im Wasser.", "Was: Schwimmt und übt im Wasser."),
+  S("Wie?", "Zuerst hat sie es mit Papa probiert, aber das hat keinen Spaß gemacht. Wie hat sie es dann gelernt?",
+    "Ulli, die Mama von Clara, hat es gezeigt und sie hat es wie Clara gemacht.",
+    ["Sie hat es in einem großen Vereinsschwimmkurs gelernt.", "Sie hat es mit einem Buch über Schwimmtechnik gelernt."],
+    "Genau! Ulli hat es gezeigt und das Kind hat es einfach so wie Clara gemacht.", "Wie: Ulli (Claras Mama) hat es gezeigt, sie hat es wie Clara gemacht."),
+  S("Warum?", "Sie wollte so gut schwimmen wie Clara, weil ...",
+    "... Clara auch immer ins Wasser springt und gut schwimmt.", ["... immer ins Wasser Clara springt und gut schwimmt.", "... Clara ins Wasser auch immer springt und schwimmt gut."],
+    "Super! Richtig lautet es: „... weil Clara auch immer ins Wasser springt und gut schwimmt.“", "Warum: Weil Clara auch immer ins Wasser springt und gut schwimmt."),
+  S("Einfach oder schwierig?", "Am Anfang hatte sie ein bisschen Angst. Wie findet sie es jetzt?",
+    "Es ist total leicht und sie kann es jetzt echt gut.", ["Es ist immer noch ziemlich schwer und sie hat Angst.", "Es ist nur mit Papa leicht, aber allein schwer."],
+    "Richtig! Jetzt ist es total leicht und sie kann es echt gut.", "Schwierigkeit: Jetzt total leicht."),
+  S("Wer ist die Person?", WER, "Finn Steger", ["Miriam Polat", "Vera Stojka"], "Fall gelöst! Das ist Finn Steger.", "Identität: Finn Steger")
+];
+
+CASES[2].steps = [
+  S("Was?", "Eine Frau ist draußen und arbeitet mit Pflanzen und Gemüse. Was macht sie?",
+    "Sie pflanzt und pflegt Blumen und Gemüse in einem Garten.", ["Sie verkauft Gemüse auf dem Wochenmarkt.", "Sie schneidet Bäume im Wald."],
+    "Richtig! Sie pflanzt und pflegt Blumen und Gemüse in einem Gemeinschaftsgarten.", "Was: Pflanzt und pflegt Blumen und Gemüse im Garten."),
+  S("Wie?", "Im ersten Jahr ist viel kaputt gegangen. Wie hat sie dann gelernt, es besser zu machen?",
+    "Sie hat viel in Büchern gelesen und immer wieder die anderen gefragt.", ["Sie hat einen langen Gartenkurs an der Universität gemacht.", "Sie hat nur mit Videos im Internet geübt."],
+    "Genau! Sie hat viel in Büchern gelesen und immer wieder die anderen gefragt.", "Wie: Viel in Büchern gelesen und andere gefragt."),
+  S("Warum?", "Sie hat einen Platz im Gemeinschaftsgarten, weil ...",
+    "... sie schon immer einen Garten haben wollte.", ["... einen Garten sie schon immer wollte haben.", "... wollte sie schon immer einen Garten haben."],
+    "Richtig! „... weil sie schon immer einen Garten haben wollte.“", "Warum: Weil sie schon immer einen Garten haben wollte."),
+  S("Einfach oder schwierig?", "Zuerst dachte sie, es ist ganz leicht. Wie ist es im ersten Jahr und jetzt?",
+    "Im ersten Jahr ging viel kaputt, aber jetzt sieht ihr Gartenteil ziemlich gut aus.", ["Es war von Anfang an ganz leicht und nichts ging kaputt.", "Es ist im zweiten Jahr noch schwieriger geworden als im ersten."],
+    "Genau! Erst ging viel kaputt, aber jetzt sieht ihr Gartenteil ziemlich gut aus.", "Schwierigkeit: Erst ging viel kaputt, jetzt sieht es ziemlich gut aus."),
+  S("Wer ist die Person?", WER, "Miriam Polat", ["Moritz Ambach", "Karl Eberl"], "Fall gelöst! Das ist Miriam Polat.", "Identität: Miriam Polat")
+];
+
+CASES[3].steps = [
+  S("Was?", "Eine Person spielt ein Musikinstrument und übt Lieder. Was lernt sie?",
+    "Sie lernt Gitarre spielen.", ["Sie lernt Klavier spielen.", "Sie lernt Schlagzeug spielen."],
+    "Richtig! Sie lernt Gitarre spielen.", "Was: Lernt Gitarre spielen."),
+  S("Wie?", "Wie hat sie mit dem Lernen angefangen und geübt?",
+    "Mit einem gebrauchten Instrument und manchmal mit einem Freund.", ["Mit einem Musiklehrer in der Musikschule und Notenbüchern.", "Nur allein mit einer Lern-App ohne Videos."],
+    "Genau! Sie hat ein gebrauchtes Instrument gekauft und spielt manchmal mit einem Freund.", "Wie: Gebrauchtes Instrument & manchmal mit einem Freund."),
+  S("Warum?", "Sie hat Gitarre spielen gelernt, weil ...",
+    "... sie Lieder von ihren Lieblingsbands spielen wollte.", ["... Lieder von ihren Lieblingsbands sie wollte spielen.", "... wollte sie Lieder von ihren Lieblingsbands spielen."],
+    "Perfekt! „... weil sie Lieder von ihren Lieblingsbands spielen wollte.“", "Warum: Weil sie Lieder von ihren Lieblingsbands spielen wollte."),
+  S("Einfach oder schwierig?", "Wie beschreibt sie das Lernen?",
+    "Es ist nicht so einfach. Man braucht viel Disziplin und muss üben.", ["Es ist ganz einfach und man muss kaum üben.", "Es ist nur am Anfang schwer, aber danach ohne Disziplin leicht."],
+    "Richtig! Gitarre ist nicht so einfach; man braucht viel Disziplin und muss üben.", "Schwierigkeit: Nicht so einfach; man braucht viel Disziplin."),
+  S("Wer ist die Person?", WER, "Vera (Vera0815)", ["Miriam Polat", "Finn Steger"], "Fall gelöst! Das ist Vera (Vera0815).", "Identität: Vera (Vera0815)")
+];
+
+CASES[4].steps = [
+  S("Was?", "Ein Mann hat eine Kamera dabei und viele alte Fotos. Was möchte er lernen?",
+    "Er möchte lernen, wie man Fotos bearbeitet.", ["Er möchte lernen, wie man Videos schneidet.", "Er möchte lernen, wie man Websites programmiert."],
+    "Richtig! Er möchte lernen, wie man Fotos bearbeitet.", "Was: Möchte lernen, wie man Fotos bearbeitet."),
+  S("Wie?", "Wie lernt er das?",
+    "In einem Kurs mit einer Kursleiterin, die Aufgaben gibt und hilft.", ["Allein zu Hause nur mit einem Fotobuch.", "Mit einem Kollegen in seiner alten Firma."],
+    "Genau! Er lernt in einem Kurs mit einer Kursleiterin, die Aufgaben gibt und hilft.", "Wie: In einem Kurs mit einer Kursleiterin."),
+  S("Warum?", "Jetzt will er lernen, wie man Fotos bearbeitet, weil ...",
+    "... er pensioniert ist und jetzt endlich Zeit hat.", ["... pensioniert er ist und jetzt hat endlich Zeit.", "... hat er jetzt endlich Zeit und pensioniert ist."],
+    "Richtig! „... weil er pensioniert ist und jetzt endlich Zeit hat.“", "Warum: Weil er pensioniert ist und jetzt endlich Zeit hat."),
+  S("Einfach oder schwierig?", "Das Bearbeiten von Fotos ist neu für ihn. Wie findet er es?",
+    "Eigentlich ist es gar nicht so schwer.", ["Es ist viel zu schwer und er möchte aufhören.", "Es ist genauso schwer wie eine neue Sprache."],
+    "Genau! Eigentlich ist es gar nicht so schwer.", "Schwierigkeit: Eigentlich gar nicht so schwer."),
+  S("Wer ist die Person?", WER, "Karl Eberl", ["Moritz Ambach", "Finn Steger"], "Fall gelöst! Das ist Karl Eberl.", "Identität: Karl Eberl")
+];
+
+/* ============================================================
+   FOTO PENGECOH: tampil (buram) sampai Akte selesai, lalu berganti foto asli.
+   Mau pakai gambar sendiri? Simpan sebagai images/pengecoh-01.jpg dst.
+   ============================================================ */
+const wrap = (bg, body) => `<svg viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="220" fill="${bg}"/>${body}</svg>`;
+const DECOYS = {
+  // sosok bertudung dengan latar merah
+  "akte-01": wrap("#991b1b", '<path d="M80 220 Q85 130 125 112 Q115 40 160 35 Q205 40 195 112 Q235 130 240 220Z" fill="#0a0a0a"/>'),
+  // ruangan hitam dengan noda merah
+  "akte-02": wrap("#0a0a0a", '<circle cx="190" cy="100" r="70" fill="#dc2626"/><rect x="40" y="130" width="120" height="90" fill="#7f1d1d"/>'),
+  // tirai merah dan bayangan
+  "akte-03": wrap("#b91c1c", '<path d="M0 0h60v220H0zM130 0h50v220h-50zM260 0h60v220h-60z" fill="#450a0a"/><ellipse cx="220" cy="150" rx="45" ry="70" fill="#000"/>'),
+  // mobil hitam di malam merah
+  "akte-04": wrap("#7f1d1d", '<path d="M40 165 L80 105 H220 L285 165Z M30 155h265v35H30z" fill="#050505"/><circle cx="90" cy="190" r="24" fill="#111"/><circle cx="235" cy="190" r="24" fill="#111"/>'),
+  // topi dan mantel gelap
+  "akte-05": wrap("#111", '<rect x="70" y="70" width="180" height="18" fill="#dc2626"/><rect x="115" y="25" width="90" height="55" fill="#b91c1c"/><path d="M90 220 L125 105 H195 L235 220Z" fill="#450a0a"/>')
+};
+
+function fillPhoto(target, item, revealed) {
+  const src = revealed ? PHOTOS[item.id] : `images/pengecoh-${item.id.slice(-2)}.jpg`;
+  const svg = revealed ? item.svg : DECOYS[item.id];
+  const img = new Image();
+  img.alt = revealed ? "Beweisfoto" : "Gesperrtes Beweisfoto";
+  img.draggable = false;
+  img.onerror = () => { if (img.parentNode === target) target.innerHTML = svg; };
+  img.src = src;
+  target.innerHTML = "";
+  target.appendChild(img);
+}
+
+/* ============================================================
+   EFEK SUARA (dibuat langsung oleh browser, tanpa file audio)
+   Matikan/nyalakan lewat tombol 🔊 di header. Volume: ubah VOLUME_MASTER (0 - 1).
+   ============================================================ */
+const VOLUME_MASTER = 1;
+const SFX = (() => {
+  let ctx = null;
+  let muted = false;
+  try { muted = localStorage.getItem("akte-muted") === "1"; } catch (e) {}
+
+  function ac() {
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      ctx = new C();
+    }
+    if (ctx.state === "suspended") ctx.resume();
+    return ctx;
+  }
+  function tone(freq, start, dur, type, vol, slideTo) {
+    const c = ac();
+    if (!c) return;
+    const t = c.currentTime + start;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type || "sine";
+    o.frequency.setValueAtTime(freq, t);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
+    const v = Math.max(0.0002, (vol || 0.12) * VOLUME_MASTER);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(v, t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g);
+    g.connect(c.destination);
+    o.start(t);
+    o.stop(t + dur + 0.03);
+  }
+  function noise(start, dur, vol, hp) {
+    const c = ac();
+    if (!c) return;
+    const n = Math.floor(c.sampleRate * dur);
+    const buf = c.createBuffer(1, n, c.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+    const s = c.createBufferSource();
+    s.buffer = buf;
+    const f = c.createBiquadFilter();
+    f.type = "highpass";
+    f.frequency.value = hp || 1800;
+    const g = c.createGain();
+    g.gain.value = (vol || 0.1) * VOLUME_MASTER;
+    s.connect(f);
+    f.connect(g);
+    g.connect(c.destination);
+    s.start(c.currentTime + start);
+  }
+
+  const sounds = {
+    // klik mesin tik
+    click: () => { noise(0, 0.03, 0.12, 2500); tone(520, 0, 0.06, "square", 0.04, 300); },
+    // cap stempel (buka Akte / start)
+    stamp: () => { tone(160, 0, 0.2, "triangle", 0.28, 55); noise(0, 0.09, 0.14, 700); },
+    // lup detektif (hint)
+    lupe: () => { tone(640, 0, 0.1, "sine", 0.12); tone(960, 0.09, 0.14, "sine", 0.12); },
+    // lanjut ke hinweis berikutnya
+    next: () => { noise(0, 0.025, 0.1, 2500); tone(500, 0, 0.09, "triangle", 0.1); tone(760, 0.08, 0.12, "triangle", 0.1); },
+    // kembali / tutup
+    back: () => { tone(560, 0, 0.1, "triangle", 0.1, 330); },
+    // jawaban benar
+    correct: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.085, 0.22, "triangle", 0.13)); },
+    // jawaban salah
+    wrong: () => { tone(230, 0, 0.28, "sawtooth", 0.1, 110); tone(170, 0.16, 0.34, "sawtooth", 0.1, 80); },
+    // Akte terpecahkan
+    solved: () => {
+      [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.11, 0.26, "triangle", 0.14));
+      tone(523, 0.77, 0.7, "sine", 0.1); tone(659, 0.77, 0.7, "sine", 0.1); tone(784, 0.77, 0.7, "sine", 0.1);
+    }
+  };
+
+  return {
+    get muted() { return muted; },
+    play(name) {
+      if (muted || !sounds[name]) return;
+      try { sounds[name](); } catch (e) {}
+    },
+    toggle() {
+      muted = !muted;
+      try { localStorage.setItem("akte-muted", muted ? "1" : "0"); } catch (e) {}
+      return muted;
+    }
+  };
+})();
+
+const btnSound = document.getElementById("btn-sound");
+function syncSoundBtn() {
+  btnSound.textContent = SFX.muted ? "🔇" : "🔊";
+  btnSound.title = SFX.muted ? "Ton ist aus" : "Ton ist an";
+}
+syncSoundBtn();
+btnSound.addEventListener("click", () => {
+  SFX.toggle();
+  syncSoundBtn();
+  SFX.play("click");
+});
+
+// Suara umum untuk semua tombol (opsi jawaban, popup & lanjut dihandle di fungsinya masing-masing)
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b || b.id === "btn-sound" || b.id === "reaction-btn" || b.id === "btn-next" || b.classList.contains("option-btn")) return;
+  let s = "click";
+  if (b.classList.contains("akte-card") || ["btn-start", "btn-next-case", "btn-report"].includes(b.id)) s = "stamp";
+  else if (b.id === "btn-hint") s = "lupe";
+  else if (["btn-back", "btn-close-modal", "btn-close-modal-2"].includes(b.id)) s = "back";
+  SFX.play(s);
+});
+
+const state = {
+  view: "menu",
+  currentCaseIndex: 0,
+  totalAttempts: 0,
+  correctAttempts: 0,
+  progress: CASES.map(() => ({
+    currentStep: 0,
+    solvedSteps: [],
+    completed: false,
+    shuffledOptions: {}
+  }))
+};
+
+const el = {
+  caseTabs: document.getElementById("case-tabs"),
+  solvedCount: document.getElementById("solved-count"),
+  accuracyRate: document.getElementById("accuracy-rate"),
+  progressPercent: document.getElementById("progress-percent"),
+  progressFill: document.getElementById("progress-fill"),
+  photoVisual: document.getElementById("photo-visual"),
+  secretStamp: document.getElementById("secret-stamp"),
+  unlockedStamp: document.getElementById("unlocked-stamp"),
+  caseCode: document.getElementById("case-code"),
+  suspectName: document.getElementById("suspect-name"),
+  clueLog: document.getElementById("clue-log"),
+  stepTracker: document.getElementById("step-tracker"),
+  questionSheet: document.getElementById("question-sheet"),
+  stepBadge: document.getElementById("step-badge"),
+  btnHint: document.getElementById("btn-hint"),
+  questionText: document.getElementById("question-text"),
+  hintBox: document.getElementById("hint-box"),
+  optionsContainer: document.getElementById("options-container"),
+  feedbackBox: document.getElementById("feedback-box"),
+  btnNext: document.getElementById("btn-next"),
+  caseSummary: document.getElementById("case-summary"),
+  summaryTitle: document.getElementById("summary-title"),
+  summaryStory: document.getElementById("summary-story"),
+  btnNextCase: document.getElementById("btn-next-case"),
+  btnReport: document.getElementById("btn-report"),
+  reportModal: document.getElementById("report-modal"),
+  reportList: document.getElementById("report-list"),
+  btnCloseModal: document.getElementById("btn-close-modal"),
+  btnCloseModal2: document.getElementById("btn-close-modal-2"),
+  btnReset: document.getElementById("btn-reset")
+};
+
+Object.assign(el, {
+  reactionModal: document.getElementById("reaction-modal"),
+  reactionCard: document.getElementById("reaction-card"),
+  reactionMedia: document.getElementById("reaction-media"),
+  reactionTitle: document.getElementById("reaction-title"),
+  reactionText: document.getElementById("reaction-text"),
+  reactionBtn: document.getElementById("reaction-btn"),
+  menuView: document.getElementById("menu-view"),
+  caseView: document.getElementById("case-view"),
+  menuGrid: document.getElementById("menu-grid"),
+  btnStart: document.getElementById("btn-start"),
+  btnBack: document.getElementById("btn-back"),
+  btnResetTop: document.getElementById("btn-reset-top")
+});
+
+let reactionAction = null;
+let shownPhotoId = null;
+
+function pick(list) {
+  return list[Math.floor(Math.random() * list.length)];
+}
+
+function scrollToBoard() {
+  const target = state.view === "menu" ? el.menuView : el.caseView;
+  if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function setPhoto(item, revealed) {
+  const key = `${item.id}:${revealed}`;
+  if (shownPhotoId === key) return;
+  const swapped = revealed && shownPhotoId === `${item.id}:false`;
+  shownPhotoId = key;
+  fillPhoto(el.photoVisual, item, revealed);
+  const frame = el.photoVisual.parentElement;
+  frame.classList.remove("reveal");
+  if (swapped) { void frame.offsetWidth; frame.classList.add("reveal"); }
+}
+
+function showReaction(type, text, btnLabel, action) {
+  const ok = type === "correct";
+  SFX.play(ok ? "correct" : "wrong");
+  reactionAction = action || null;
+  el.reactionCard.className = `reaction-card ${type}`;
+  el.reactionTitle.textContent = ok
+    ? pick(["Richtig! 🎉", "Super ermittelt! 🕵️", "Stark! ✅"])
+    : pick(["Leider falsch 🤔", "Fast! Noch mal 🔍", "Hmm, nicht ganz 😅"]);
+  el.reactionText.textContent = text;
+  if (ok && detective) el.reactionTitle.textContent += ` Detektiv ${detective}!`;
+  el.reactionBtn.textContent = btnLabel;
+
+  el.reactionMedia.innerHTML = "";
+  const emojiFallback = () => {
+    el.reactionMedia.innerHTML = "";
+    const d = document.createElement("div");
+    d.className = "reaction-emoji";
+    d.textContent = ok ? pick(["🎉", "🕵️", "🔓", "👏"]) : pick(["🤔", "🔍", "😅", "🙈"]);
+    el.reactionMedia.appendChild(d);
+  };
+  const list = REACTION_IMAGES[type] || [];
+  if (list.length) {
+    const img = new Image();
+    img.alt = "";
+    img.onerror = emojiFallback;
+    img.src = pick(list);
+    el.reactionMedia.appendChild(img);
+  } else {
+    emojiFallback();
+  }
+
+  el.reactionModal.classList.remove("hidden");
+  el.reactionBtn.focus({ preventScroll: true });
+}
+
+function closeReaction(runAction) {
+  el.reactionModal.classList.add("hidden");
+  const act = reactionAction;
+  reactionAction = null;
+  if (runAction && act) act();
+  else if (runAction) SFX.play("click");
+}
+
+function shuffleArray(items) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function getShuffledOptions(caseIdx, stepIdx) {
+  const caseProg = state.progress[caseIdx];
+  if (!caseProg.shuffledOptions[stepIdx]) {
+    const base = CASES[caseIdx].steps[stepIdx].options;
+    const prevOpts = caseProg.shuffledOptions[stepIdx - 1];
+    const prevPos = prevOpts ? prevOpts.findIndex((o) => o.correct) : -1;
+    let mix, tries = 0;
+    do {
+      mix = shuffleArray(base);
+      tries++;
+    } while (tries < 30 && mix.findIndex((o) => o.correct) === prevPos);
+    caseProg.shuffledOptions[stepIdx] = mix;
+  }
+  return caseProg.shuffledOptions[stepIdx];
+}
+
+const freshProgress = () => CASES.map(() => ({ currentStep: 0, solvedSteps: [], completed: false, shuffledOptions: {} }));
+let detective = "";
+const saveKey = (name) => "akte-save:" + name.toLowerCase();
+
+function save() {
+  if (!detective) return;
+  try {
+    localStorage.setItem(saveKey(detective), JSON.stringify({
+      currentCaseIndex: state.currentCaseIndex,
+      totalAttempts: state.totalAttempts,
+      correctAttempts: state.correctAttempts,
+      progress: state.progress.map(({ currentStep, solvedSteps, completed }) => ({ currentStep, solvedSteps, completed }))
+    }));
+  } catch (e) {}
+}
+
+function login(name) {
+  detective = name;
+  Object.assign(state, { view: "menu", currentCaseIndex: 0, totalAttempts: 0, correctAttempts: 0, progress: freshProgress() });
+  try {
+    localStorage.setItem("akte-detective", name);
+    const data = JSON.parse(localStorage.getItem(saveKey(name)));
+    if (data && data.progress.length === CASES.length) {
+      state.currentCaseIndex = data.currentCaseIndex;
+      state.totalAttempts = data.totalAttempts;
+      state.correctAttempts = data.correctAttempts;
+      state.progress = data.progress.map((p) => ({ ...p, shuffledOptions: {} }));
+    }
+  } catch (e) {}
+  shownPhotoId = null;
+  document.getElementById("detective-chip").textContent = `🕵️ Detektiv ${name} · wechseln`;
+  document.getElementById("name-modal").classList.add("hidden");
+  renderAll();
+}
+
+function askName() {
+  document.getElementById("name-input").value = detective;
+  document.getElementById("name-modal").classList.remove("hidden");
+  document.getElementById("name-input").focus();
+}
+
+function updateHUD() {
+  save();
+  const solvedCases = state.progress.filter((p) => p.completed).length;
+  const totalSteps = CASES.length * 5;
+  const solvedTotalSteps = state.progress.reduce((sum, p) => sum + p.solvedSteps.length, 0);
+  const percent = Math.round((solvedTotalSteps / totalSteps) * 100);
+  const accuracy =
+    state.totalAttempts === 0
+      ? 100
+      : Math.round((state.correctAttempts / state.totalAttempts) * 100);
+
+  el.solvedCount.textContent = `${solvedCases} / ${CASES.length} Akten`;
+  el.accuracyRate.innerHTML = `${solvedTotalSteps}/${totalSteps} · <span class="acc">${accuracy}%</span>`;
+  el.progressPercent.textContent = `${percent}%`;
+  el.progressFill.style.width = `${percent}%`;
+}
+
+function renderView() {
+  el.menuView.classList.toggle("hidden", state.view !== "menu");
+  el.caseView.classList.toggle("hidden", state.view !== "case");
+}
+
+function renderTabs() {
+  el.menuGrid.innerHTML = "";
+  CASES.forEach((item, idx) => {
+    const prog = state.progress[idx];
+    const n = prog.solvedSteps.length;
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `akte-card${prog.completed ? " solved" : ""}${idx === state.currentCaseIndex && !prog.completed ? " current" : ""}`;
+    card.innerHTML = `
+      <div class="akte-top"><span class="akte-code">${item.code}</span><span>${prog.completed ? "✔" : "🔒"}</span></div>
+      <div class="akte-thumb"><div class="photo-visual blur-stage-${prog.completed ? 5 : Math.min(n, 4)}"></div></div>
+      <div class="akte-title">${prog.completed ? item.person : "Geheimakte ???"}</div>
+      <div class="akte-sub">${prog.completed ? item.activityLabel : n ? "In Ermittlung" : "Noch verschlüsselt"}</div>
+      <div class="akte-foot"><div class="dots">${[0, 1, 2, 3, 4].map((i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}</div><span class="akte-count">${n}/5</span></div>`;
+    fillPhoto(card.querySelector(".photo-visual"), item, prog.completed);
+    card.addEventListener("click", () => {
+      state.currentCaseIndex = idx;
+      state.view = "case";
+      renderAll();
+      scrollToBoard();
+    });
+    el.menuGrid.appendChild(card);
+  });
+  el.btnStart.textContent = state.progress.some((p) => p.solvedSteps.length) ? "▶ Weiter ermitteln" : "▶ Ermittlung starten";
+}
+
+function renderEvidence() {
+  const item = CASES[state.currentCaseIndex];
+  const prog = state.progress[state.currentCaseIndex];
+  const stage = prog.solvedSteps.length;
+
+  setPhoto(item, prog.completed);
+  el.photoVisual.className = `photo-visual blur-stage-${prog.completed ? 5 : Math.min(stage, 4)}`;
+  el.caseCode.textContent = item.code;
+
+  if (prog.completed) {
+    el.suspectName.textContent = `${item.person} (${item.activityLabel})`;
+    el.secretStamp.classList.add("hidden");
+    el.unlockedStamp.classList.remove("hidden");
+  } else {
+    el.suspectName.textContent = "Unbekannte Person ???";
+    el.secretStamp.classList.remove("hidden");
+    el.unlockedStamp.classList.add("hidden");
+  }
+
+  el.clueLog.innerHTML = "";
+  if (prog.solvedSteps.length === 0) {
+    el.clueLog.innerHTML = `<li class="log-empty">Noch keine Hinweise entschlüsselt...</li>`;
+  } else {
+    prog.solvedSteps.forEach((stepIdx) => {
+      const li = document.createElement("li");
+      li.textContent = item.steps[stepIdx].note;
+      el.clueLog.appendChild(li);
+    });
+  }
+}
+
+function renderQuestionArea() {
+  const item = CASES[state.currentCaseIndex];
+  const prog = state.progress[state.currentCaseIndex];
+
+  // Step pills
+  el.stepTracker.innerHTML = "";
+  item.steps.forEach((s, idx) => {
+    const pill = document.createElement("span");
+    const isDone = prog.solvedSteps.includes(idx);
+    const isCurrent = !prog.completed && idx === prog.currentStep;
+    pill.className = `step-pill ${isDone ? "done" : ""} ${isCurrent ? "current" : ""}`;
+    pill.textContent = `${idx + 1}. ${s.category}`;
+    el.stepTracker.appendChild(pill);
+  });
+
+  if (prog.completed) {
+    el.questionSheet.classList.add("hidden");
+    el.caseSummary.classList.remove("hidden");
+    el.summaryTitle.textContent = `${item.person} – ${item.activityLabel}`;
+    el.summaryStory.textContent = item.summary;
+    return;
+  }
+
+  el.questionSheet.classList.remove("hidden");
+  el.caseSummary.classList.add("hidden");
+
+  const stepIdx = prog.currentStep;
+  const stepData = item.steps[stepIdx];
+  const isStepSolved = prog.solvedSteps.includes(stepIdx);
+
+  el.stepBadge.textContent = `Hinweis ${stepIdx + 1} von 5 · ${stepData.category}`;
+  el.questionText.textContent = stepData.question;
+  el.hintBox.textContent = `💡 Tipp: ${stepData.hint}`;
+  el.btnHint.classList.toggle("hidden", !stepData.hint);
+  el.hintBox.classList.add("hidden");
+  el.feedbackBox.classList.add("hidden");
+  el.btnNext.classList.add("hidden");
+
+  const letters = ["A", "B", "C"];
+  const options = getShuffledOptions(state.currentCaseIndex, stepIdx);
+  el.optionsContainer.innerHTML = "";
+
+  options.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    btn.innerHTML = `
+      <span class="option-letter">${letters[i]}</span>
+      <span>${opt.text}</span>
+    `;
+
+    if (isStepSolved) {
+      btn.disabled = true;
+      if (opt.correct) btn.classList.add("correct");
+    } else {
+      btn.addEventListener("click", () => handleAnswer(btn, opt, stepData));
+    }
+
+    el.optionsContainer.appendChild(btn);
+  });
+
+  if (isStepSolved) {
+    el.feedbackBox.textContent = stepData.explanation;
+    el.feedbackBox.className = "feedback-box success";
+    el.btnNext.classList.remove("hidden");
+  }
+}
+
+function handleAnswer(clickedBtn, option, stepData) {
+  state.totalAttempts += 1;
+
+  if (option.correct) {
+    state.correctAttempts += 1;
+    clickedBtn.classList.add("correct");
+
+    const allBtns = el.optionsContainer.querySelectorAll(".option-btn");
+    allBtns.forEach((b) => (b.disabled = true));
+
+    const prog = state.progress[state.currentCaseIndex];
+    if (!prog.solvedSteps.includes(prog.currentStep)) {
+      prog.solvedSteps.push(prog.currentStep);
+    }
+
+    el.feedbackBox.textContent = stepData.explanation;
+    el.feedbackBox.className = "feedback-box success";
+    el.btnNext.textContent =
+      prog.currentStep === 4 ? "Akte abschließen & Foto enthüllen ➔" : "Nächster Hinweis ➔";
+    el.btnNext.classList.remove("hidden");
+
+    updateHUD();
+    renderEvidence();
+    renderTabs();
+    showReaction("correct", stepData.explanation, el.btnNext.textContent, advanceStep);
+  } else {
+    clickedBtn.classList.add("wrong");
+    clickedBtn.disabled = true;
+    el.feedbackBox.textContent =
+      "Noch nicht ganz! Lies die Frage noch einmal genau.";
+    el.feedbackBox.className = "feedback-box error";
+    updateHUD();
+    showReaction("wrong", "Noch nicht ganz! Lies die Frage noch einmal genau und versuche es erneut.", "Nochmal versuchen", null);
+  }
+}
+
+function advanceStep() {
+  const prog = state.progress[state.currentCaseIndex];
+  if (prog.currentStep < 4) {
+    prog.currentStep += 1;
+    SFX.play("next");
+  } else {
+    prog.completed = true;
+    SFX.play("solved");
+  }
+  renderAll();
+  scrollToBoard();
+}
+
+function renderReportModal() {
+  el.reportList.innerHTML = "";
+  CASES.forEach((item, idx) => {
+    const prog = state.progress[idx];
+    const div = document.createElement("div");
+    div.className = "report-item";
+    div.innerHTML = `
+      <h4>${item.code}: ${prog.completed ? `${item.person} (${item.activityLabel})` : "Noch ungeklärt 🔒"}</h4>
+      <p>${
+        prog.completed
+          ? item.summary
+          : `Fortschritt: ${prog.solvedSteps.length} von 5 Hinweisen gelöst.`
+      }</p>
+    `;
+    el.reportList.appendChild(div);
+  });
+}
+
+function renderAll() {
+  renderView();
+  updateHUD();
+  renderTabs();
+  renderEvidence();
+  renderQuestionArea();
+}
+
+el.btnHint.addEventListener("click", () => {
+  el.hintBox.classList.toggle("hidden");
+});
+
+el.btnNext.addEventListener("click", advanceStep);
+
+el.btnNextCase.addEventListener("click", () => {
+  const nextUnsolved = state.progress.findIndex((p) => !p.completed);
+  if (nextUnsolved !== -1) {
+    state.currentCaseIndex = nextUnsolved;
+    state.view = "case";
+  } else {
+    state.view = "menu";
+  }
+  renderAll();
+  scrollToBoard();
+});
+
+el.btnReport.addEventListener("click", () => {
+  renderReportModal();
+  el.reportModal.classList.remove("hidden");
+});
+
+el.btnCloseModal.addEventListener("click", () => el.reportModal.classList.add("hidden"));
+el.btnCloseModal2.addEventListener("click", () => el.reportModal.classList.add("hidden"));
+
+function resetAll() {
+  state.view = "menu";
+  state.currentCaseIndex = 0;
+  state.totalAttempts = 0;
+  state.correctAttempts = 0;
+  state.progress = CASES.map(() => ({
+    currentStep: 0,
+    solvedSteps: [],
+    completed: false,
+    shuffledOptions: {}
+  }));
+  el.reportModal.classList.add("hidden");
+  renderAll();
+}
+el.btnReset.addEventListener("click", resetAll);
+
+el.btnStart.addEventListener("click", () => {
+  const n = state.progress.findIndex((p) => !p.completed);
+  state.currentCaseIndex = n !== -1 ? n : 0;
+  state.view = "case";
+  renderAll();
+  scrollToBoard();
+});
+el.btnBack.addEventListener("click", () => {
+  state.view = "menu";
+  renderAll();
+  scrollToBoard();
+});
+let resetArmed = false;
+el.btnResetTop.addEventListener("click", () => {
+  if (!resetArmed) {
+    resetArmed = true;
+    el.btnResetTop.textContent = "?";
+    setTimeout(() => { resetArmed = false; el.btnResetTop.textContent = "↻"; }, 3000);
+    return;
+  }
+  resetArmed = false;
+  el.btnResetTop.textContent = "↻";
+  resetAll();
+});
+
+el.reactionBtn.addEventListener("click", () => closeReaction(true));
+el.reactionModal.addEventListener("click", (e) => {
+  if (e.target === el.reactionModal) closeReaction(false);
+});
+el.reportModal.addEventListener("click", (e) => {
+  if (e.target === el.reportModal) el.reportModal.classList.add("hidden");
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeReaction(false);
+    el.reportModal.classList.add("hidden");
+  }
+});
+
+document.getElementById("name-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const name = document.getElementById("name-input").value.trim();
+  if (name) login(name);
+});
+document.getElementById("detective-chip").addEventListener("click", askName);
+
+let lastName = "";
+try { lastName = localStorage.getItem("akte-detective") || ""; } catch (e) {}
+if (lastName) login(lastName);
+else { renderAll(); askName(); }
+
+  </script>
+</body>
+</html>
